@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title data-i18n="page.home.title">Kanarya Store — أزياء راقية لكل المناسبات</title>
+  <meta name="description" content="تسوق أحدث تشكيلات الملابس والإكسسوارات في Kanarya Store. هدوم ستات، رجالي، أطفال، شنط وأحذية بأفضل الأسعار.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ── Loading Screen ──────────────────────── -->
+<div id="loading-screen">
+  <img src="images/logo.jpg" alt="Kanarya Store" class="loading-logo">
+  <div class="loading-bar-wrap">
+    <div class="loading-bar"></div>
+  </div>
+</div>
+
+<!-- ── Toast ───────────────────────────────── -->
+<div id="toast-wrap" class="toast-wrap"></div>
+
+<!-- ── Cart Overlay ────────────────────────── -->
+<div id="cart-overlay" class="cart-overlay"></div>
+
+<!-- ── Cart Drawer ─────────────────────────── -->
+<div id="cart-drawer" class="cart-drawer">
+  <div class="cart-header">
+    <h3 data-i18n="cart.title">🛒 عربة التسوق</h3>
+    <button id="cart-close" class="cart-close">✕</button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-i18n="cart.total">الإجمالي</span>
+      <span class="cart-total-price" id="drawer-total" data-price="0">0</span>
+    </div>
+    <a href="cart.html" class="cart-checkout-btn" data-i18n="cart.checkout">
+      إتمام الشراء ←
+    </a>
+  </div>
+</div>
+
+<!-- ── Navbar ───────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" id="nav-logo-link">
+      <img src="images/logo.jpg" alt="Kanarya Store">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="products.html" data-i18n="nav.products">المنتجات</a></li>
+      <li><a href="products.html?cat=women" data-i18n="nav.women">ستات</a></li>
+      <li><a href="products.html?cat=men" data-i18n="nav.men">رجالي</a></li>
+      <li><a href="products.html?cat=kids" data-i18n="nav.kids">أطفال</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-btn" id="lang-btn" data-i18n="nav.lang">EN</button>
+      <button class="btn-icon" id="search-toggle" title="Search" data-i18n-html="nav.search">🔍</button>
+      <button class="btn-icon" id="cart-btn" title="Cart" data-i18n-html="nav.cart">
+        🛒
+        <span class="cart-badge" style="display:none">0</span>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ──────────────────────────── -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" data-i18n="nav.home">🏠 الرئيسية</a>
+  <a href="products.html" data-i18n="nav.products">🛍️ كل المنتجات</a>
+  <a href="products.html?cat=women" data-i18n="nav.women">👗 ستات</a>
+  <a href="products.html?cat=men" data-i18n="nav.men">👔 رجالي</a>
+  <a href="products.html?cat=kids" data-i18n="nav.kids">🧒 أطفال</a>
+  <a href="products.html?cat=accessories" data-i18n="nav.accessories">⌚ إكسسوارات</a>
+  <a href="products.html?cat=bags" data-i18n="nav.bags">👜 شنط</a>
+  <a href="products.html?cat=shoes" data-i18n="nav.shoes">👟 أحذية</a>
+</div>
+
+<!-- ── HERO ─────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🐦</span> <span data-i18n="hero.badge">مجموعة صيف 2025 وصلت!</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-i18n="hero.title.1">ستايلك يبدأ</span><br>
+        <span data-i18n="hero.title.2">من هنا مع</span><br>
+        <span class="highlight">Kanarya Store</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero.desc">
+        اكتشف أحدث تشكيلات الموضة بأجمل التصميمات وأفضل الأسعار.<br>
+        هدوم ستات، رجالي، أطفال، إكسسوارات، شنط وأحذية — كل حاجة في مكان واحد.
+      </p>
+      <div class="hero-btns">
+        <a href="products.html" class="btn btn-primary" data-i18n="hero.btn.shop">تسوق دلوقتي 🛍️</a>
+        <a href="products.html?featured=true" class="btn btn-ghost" data-i18n="hero.btn.feat">منتجات مميزة ✨</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num" id="counter-products">0+</div>
+          <div class="stat-label" data-i18n="hero.stat.products">منتج متاح</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="counter-customers">0+</div>
+          <div class="stat-label" data-i18n="hero.stat.customers">عميل سعيد</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="counter-cats">6</div>
+          <div class="stat-label" data-i18n="hero.stat.cats">فئة متنوعة</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80"
+        alt="Kanarya Fashion"
+        class="hero-img-main"
+        onerror="this.src='images/logo.jpg'"
+      >
+      <div class="hero-card-float card-1">
+        <span class="float-icon">🌟</span>
+        <div class="float-text">
+          <strong data-i18n="hero.float.rating">أعلى تقييم</strong>
+          <span data-i18n="hero.float.rating.sub">4.9 ⭐ من عملائنا</span>
+        </div>
+      </div>
+      <div class="hero-card-float card-2">
+        <span class="float-icon">🚚</span>
+        <div class="float-text">
+          <strong data-i18n="hero.float.ship">توصيل سريع</strong>
+          <span data-i18n="hero.float.ship.sub">خلال 24-48 ساعة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features Strip ───────────────────────── -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-text">
+        <strong data-i18n="feat.delivery">توصيل سريع</strong>
+        <span data-i18n="feat.delivery.sub">لكل أنحاء مصر</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">↩️</div>
+      <div class="feature-text">
+        <strong data-i18n="feat.return">إرجاع مجاني</strong>
+        <span data-i18n="feat.return.sub">خلال 14 يوم</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-text">
+        <strong data-i18n="feat.payment">دفع آمن 100%</strong>
+        <span data-i18n="feat.payment.sub">بكارت أو كاش</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🎁</div>
+      <div class="feature-text">
+        <strong data-i18n="feat.offers">عروض حصرية</strong>
+        <span data-i18n="feat.offers.sub">لأعضاء Kanarya</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Categories ───────────────────────────── -->
+<section class="section categories-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-badge" data-i18n="sec.browse.badge">تسوق بالفئة</div>
+      <h2 class="section-title"><span data-i18n="sec.browse.title">اختار</span> <span class="highlight" data-i18n="sec.browse.hl">اللي يناسبك</span></h2>
+      <p class="section-sub" data-i18n="sec.browse.sub">٦ فئات متنوعة لكل الأذواق والمناسبات</p>
+    </div>
+    <div class="categories-grid" id="categories-grid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── Featured Products ─────────────────────── -->
+<section class="section" style="background: var(--off-white)">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-badge" data-i18n="sec.feat.badge">الأكثر مبيعاً</div>
+      <h2 class="section-title"><span data-i18n="sec.feat.title">منتجات</span> <span class="highlight" data-i18n="sec.feat.hl">مميزة</span></h2>
+      <p class="section-sub" data-i18n="sec.feat.sub">الأفضل لهذا الموسم</p>
+    </div>
+    <div class="products-grid" id="featured-grid">
+      <!-- Filled by JS -->
+    </div>
+    <div style="text-align:center; margin-top:48px">
+      <a href="products.html" class="btn btn-outline reveal" data-i18n="sec.view.all">عرض كل المنتجات ←</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Promo Banner ──────────────────────────── -->
+<section class="promo-banner reveal">
+  <h2 class="promo-title" data-i18n="promo.title">🎉 خصم 30% على أول طلب!</h2>
+  <p class="promo-sub"><span data-i18n="promo.sub.1">استخدم كود</span> <strong>KANARYA30</strong> <span data-i18n="promo.sub.2">عند الدفع</span></p>
+  <a href="products.html" class="promo-btn" data-i18n="promo.btn">تسوق دلوقتي →</a>
+</section>
+
+<!-- ── New Arrivals ──────────────────────────── -->
+<section class="section" style="background: white">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-badge" data-i18n="sec.new.badge">وصل حديثاً</div>
+      <h2 class="section-title"><span data-i18n="sec.new.title">أحدث</span> <span class="highlight" data-i18n="sec.new.hl">التشكيلات</span></h2>
+    </div>
+    <div class="products-grid" id="new-grid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Kanarya Store">
+      <p data-i18n="footer.desc">Kanarya Store — وجهتك الأولى للموضة العصرية بأفضل جودة وأحسن أسعار. نوصل لكل أنحاء مصر.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="Facebook">📘</a>
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="TikTok">🎵</a>
+        <a href="#" class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.shop">تسوق</h4>
+      <ul>
+        <li><a href="products.html?cat=women" data-i18n="nav.women">هدوم ستات</a></li>
+        <li><a href="products.html?cat=men" data-i18n="nav.men">هدوم رجالي</a></li>
+        <li><a href="products.html?cat=kids" data-i18n="nav.kids">هدوم أطفال</a></li>
+        <li><a href="products.html?cat=accessories" data-i18n="nav.accessories">إكسسوارات</a></li>
+        <li><a href="products.html?cat=bags" data-i18n="nav.bags">شنط</a></li>
+        <li><a href="products.html?cat=shoes" data-i18n="nav.shoes">أحذية</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.help">مساعدة</h4>
+      <ul>
+        <li><a href="#" data-i18n="footer.returns">سياسة الإرجاع</a></li>
+        <li><a href="#" data-i18n="footer.shipping">الشحن والتوصيل</a></li>
+        <li><a href="#" data-i18n="footer.track">تتبع طلبك</a></li>
+        <li><a href="#" data-i18n="footer.faq">الأسئلة الشائعة</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.contact">تواصل معنا</h4>
+      <ul>
+        <li><a href="mailto:info@kanarya.com">📧 info@kanarya.com</a></li>
+        <li><a href="tel:+20100000000">📞 01000000000</a></li>
+        <li><a href="#">📍 القاهرة، مصر</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copy">© 2025 Kanarya Store. جميع الحقوق محفوظة.</span>
+    <span data-i18n="footer.made">Made with 🐦 & ❤️</span>
+  </div>
+</footer>
+
+<!-- ── Scripts ───────────────────────────────── -->
+<script src="js/data.js?v=20260628-2"></script>
+<script src="js/i18n.js?v=20260628-2"></script>
+<script src="js/main.js?v=20260628-2"></script>
+<script>
+// ── Render Categories ─────────────────────────
+function renderCategories() {
+  const grid = document.getElementById('categories-grid');
+  if (!grid) return;
+  const lang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
+  grid.innerHTML = CATEGORIES.filter(c => c.id !== 'all').map((c, i) => `
+    <a href="products.html?cat=${c.id}" class="cat-pill reveal" style="transition-delay:${i*80}ms">
+      <span class="cat-icon">${c.icon}</span>
+      <span class="cat-name">${lang === 'en' ? c.nameEn : c.nameAr}</span>
+    </a>`).join('');
+  initScrollReveal();
+}
+
+// ── Build Product Card ────────────────────────
+function buildCard(p) {
+  const lang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
+  const name = lang === 'en' ? p.nameEn : p.name;
+  const discount = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : null;
+  const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+  return `
+    <div class="product-card reveal" data-id="${p.id}">
+      <div class="product-img-wrap">
+        <img src="${p.images[0]}" alt="${name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x500/E0F7FA/00C4D4?text=Kanarya'">
+        ${discount ? `<div class="product-badge badge-sale">-${discount}%</div>` : ''}
+        <div class="product-actions">
+          <a href="product-detail.html?id=${p.id}" class="action-btn" title="عرض التفاصيل">👁️</a>
+          <button class="action-btn" title="مفضلة" onclick="toggleWish(this)">🤍</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${CATEGORIES.find(c=>c.id===p.category)?.[lang==='en'?'nameEn':'nameAr']||''}</div>
+        <div class="product-name">${name}</div>
+        <div class="product-rating">
+          <span class="stars">${stars}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">${formatPrice(p.price)}</span>
+            ${p.oldPrice ? `<span class="product-old-price">${formatPrice(p.oldPrice)}</span>` : ''}
+          </div>
+          <button class="add-cart-btn" onclick="handleAddCart(this, ${p.id})" title="أضف للعربة">+</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function handleAddCart(btn, id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  Cart.add(product, product.sizes[0] || '');
+  btn.classList.add('added');
+  btn.textContent = '✓';
+  setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 2000);
+}
+
+function toggleWish(btn) {
+  const active = btn.textContent === '❤️';
+  btn.textContent = active ? '🤍' : '❤️';
+  showToast(active ? 'تم الإزالة من المفضلة' : '❤️ تم الإضافة للمفضلة');
+}
+
+// ── Render Featured ───────────────────────────
+function renderFeatured() {
+  const grid = document.getElementById('featured-grid');
+  if (!grid) return;
+  const featured = PRODUCTS.filter(p => p.featured).slice(0, 8);
+  grid.innerHTML = featured.map(buildCard).join('');
+  initScrollReveal();
+}
+
+// ── Render New Arrivals ───────────────────────
+function renderNew() {
+  const grid = document.getElementById('new-grid');
+  if (!grid) return;
+  const shuffled = [...PRODUCTS].sort(() => Math.random() - 0.5).slice(0, 4);
+  grid.innerHTML = shuffled.map(buildCard).join('');
+  initScrollReveal();
+}
+
+// ── Animated Counters ─────────────────────────
+function animateCounter(el, target, suffix = '+') {
+  let current = 0;
+  const step = Math.ceil(target / 60);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current.toLocaleString('ar-EG') + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 20);
+}
+
+function initCounters() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(document.getElementById('counter-products'), PRODUCTS.length);
+        animateCounter(document.getElementById('counter-customers'), 2500);
+        obs.disconnect();
+      }
+    });
+  });
+  const el = document.getElementById('counter-products');
+  if (el) obs.observe(el);
+}
+
+// ── Init on load ──────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories();
+  renderFeatured();
+  renderNew();
+  initCounters();
+
+  // Re-render on lang change
+  document.getElementById('lang-btn')?.addEventListener('click', () => {
+    setTimeout(() => {
+      renderCategories();
+      renderFeatured();
+      renderNew();
+    }, 50);
+  });
+});
+</script>
+</body>
+</html>

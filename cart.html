@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page.cart.title">عربة التسوق — Kanarya Store</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div id="loading-screen">
+  <img src="images/logo.jpg" alt="Kanarya" class="loading-logo">
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+<div id="toast-wrap" class="toast-wrap"></div>
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-drawer" class="cart-drawer">
+  <div class="cart-header">
+    <h3 data-i18n="cart.title">🛒 عربة التسوق</h3>
+    <button id="cart-close" class="cart-close">✕</button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-i18n="cart.total">الإجمالي</span>
+      <span class="cart-total-price" id="drawer-total" data-price="0">0</span>
+    </div>
+    <a href="cart.html" class="cart-checkout-btn" data-i18n="cart.checkout">إتمام الشراء ←</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="images/logo.jpg" alt="Kanarya Store"></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="products.html" data-i18n="nav.products">المنتجات</a></li>
+      <li><a href="cart.html" class="active" data-i18n="nav.cart">العربة</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-btn" id="lang-btn" data-i18n="nav.lang">EN</button>
+      <button class="btn-icon" id="cart-btn">🛒<span class="cart-badge" style="display:none">0</span></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" data-i18n="nav.home">🏠 الرئيسية</a>
+  <a href="products.html" data-i18n="nav.products">🛍️ المنتجات</a>
+</div>
+
+<div class="page-hero">
+  <h1 data-i18n="page.cart.title">🛒 عربة التسوق</h1>
+  <div class="breadcrumb">
+    <a href="index.html" data-i18n="breadcrumb.home">الرئيسية</a> ← <span data-i18n="nav.cart">العربة</span>
+  </div>
+</div>
+
+<div class="cart-page-layout" id="cart-page-layout">
+  <!-- Filled by JS -->
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Kanarya Store">
+      <p>Kanarya Store — موضة راقية بأسعار مناسبة.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4 data-i18n="footer.shop">تسوق</h4><ul><li><a href="products.html" data-i18n="nav.products">كل المنتجات</a></li></ul></div>
+    <div class="footer-col"><h4 data-i18n="footer.help">مساعدة</h4><ul><li><a href="#" data-i18n="footer.returns">الإرجاع</a></li></ul></div>
+    <div class="footer-col"><h4 data-i18n="footer.contact">تواصل</h4><ul><li><a href="#">📞 01000000000</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span data-i18n="footer.copy">© 2025 Kanarya Store</span></div>
+</footer>
+
+<script src="js/data.js?v=20260628-2"></script>
+<script src="js/i18n.js?v=20260628-2"></script>
+<script src="js/main.js?v=20260628-2"></script>
+<script>
+function renderCartPage() {
+  const layout = document.getElementById('cart-page-layout');
+  const items = Cart.items;
+
+  if (items.length === 0) {
+    layout.innerHTML = `
+      <div style="grid-column:1/-1; text-align:center; padding:80px 24px">
+        <div style="font-size:4rem; margin-bottom:16px">🛒</div>
+        <h2 style="color:var(--dark); margin-bottom:12px" data-i18n="cart.empty.title">العربة فاضية!</h2>
+        <p style="color:var(--gray-400); margin-bottom:32px" data-i18n="cart.empty.desc">ما زلتش اخترت حاجة. اتفسح في منتجاتنا!</p>
+        <a href="products.html" class="btn btn-primary" data-i18n="cart.empty.btn">تسوق دلوقتي 🛍️</a>
+      </div>`;
+    return;
+  }
+
+  const subtotal = Cart.total();
+  const shipping = subtotal >= 500 ? 0 : 50;
+  const discount = 0;
+  const total = subtotal + shipping - discount;
+
+  layout.innerHTML = `
+    <!-- Items -->
+    <div class="cart-list-card">
+      <div class="cart-list-header">
+        <h3>${t('page.cart.title')} (${Cart.count()} ${t('cart.items.count')})</h3>
+        <span class="cart-clear-btn" id="clear-all-btn" data-i18n="cart.delete.all">حذف الكل 🗑️</span>
+      </div>
+      <div class="cart-list-items" id="cart-list-items">
+        ${items.map(item => `
+          <div class="cart-list-item" data-key="${item.key}">
+            <img src="${item.image}" alt="${item.name}" class="cart-list-img"
+                 onerror="this.src='https://via.placeholder.com/90x90/E0F7FA/00C4D4?text=K'">
+            <div class="cart-list-info">
+              <div class="cart-list-name">${item.name}</div>
+              <div class="cart-list-meta">
+                ${item.size ? t('cart.size.label') + item.size : ''} |
+                ${t('cart.unit.price')}${formatPrice(item.price)}
+              </div>
+              <div class="cart-list-qty">
+                <button class="qty-btn" onclick="updateItem('${item.key}',-1)">−</button>
+                <span class="qty-num">${item.qty}</span>
+                <button class="qty-btn" onclick="updateItem('${item.key}',1)">+</button>
+              </div>
+            </div>
+            <div class="cart-list-price-col">
+              <div class="cart-list-price">${formatPrice(item.price * item.qty)}</div>
+            </div>
+            <button class="cart-list-del" onclick="removeItem('${item.key}')">🗑️</button>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="order-summary">
+      <h3 data-i18n="cart.summary.title">ملخص الطلب</h3>
+      <div class="summary-row">
+        <span data-i18n="cart.subtotal">المجموع الفرعي</span>
+        <span>${formatPrice(subtotal)}</span>
+      </div>
+      <div class="summary-row">
+        <span data-i18n="cart.shipping">الشحن</span>
+        <span>${shipping === 0 ? '<span style="color:var(--cyan)" data-i18n="cart.free">مجاني 🎉</span>' : formatPrice(shipping)}</span>
+      </div>
+      ${discount > 0 ? `<div class="summary-row" style="color:var(--pink)">
+        <span>خصم الكوبون</span>
+        <span>- ${formatPrice(discount)}</span>
+      </div>` : ''}
+      <hr class="summary-divider">
+      <div class="summary-row summary-total">
+        <span data-i18n="cart.total">الإجمالي</span>
+        <span>${formatPrice(total)}</span>
+      </div>
+
+      <!-- Coupon -->
+      <div class="coupon-row" style="margin-top:20px">
+        <input type="text" class="coupon-input" id="coupon-input" data-i18n-ph="cart.coupon.ph" placeholder="كود الخصم">
+        <button class="coupon-btn" onclick="applyCoupon()" data-i18n="cart.coupon.btn">تطبيق</button>
+      </div>
+
+      <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:10px" data-i18n="cart.checkout.btn">
+        إتمام الشراء →
+      </a>
+      <a href="products.html" class="btn btn-outline" style="width:100%; justify-content:center; font-size:0.88rem" data-i18n="cart.continue">
+        ← متابعة التسوق
+      </a>
+
+      ${subtotal < 500 ? `
+        <div style="margin-top:16px; padding:12px; background:var(--cyan-light); border-radius:var(--radius-md); font-size:0.82rem; color:var(--cyan-dark); text-align:center">
+          🚚 ${t('cart.free.ship.msg')} ${(500 - subtotal).toLocaleString(getCurrentLang() === 'en' ? 'en-US' : 'ar-EG')} ${t('currency')} ${t('cart.free.ship.msg2')}
+        </div>` : ''}
+    </div>`;
+
+  // Bind clear
+  document.getElementById('clear-all-btn')?.addEventListener('click', () => {
+    if (confirm(t('cart.confirm.clear') || 'Are you sure you want to clear the cart?')) {
+      Cart.clear();
+      renderCartPage();
+    }
+  });
+}
+
+function updateItem(key, delta) {
+  Cart.updateQty(key, delta);
+  renderCartPage();
+}
+
+function removeItem(key) {
+  Cart.remove(key);
+  renderCartPage();
+}
+
+function applyCoupon() {
+  const val = document.getElementById('coupon-input')?.value.trim().toUpperCase();
+  if (val === 'KANARYA30') {
+    showToast('🎉 Coupon applied! 30% off');
+  } else {
+    showToast(t('toast.invalid.coupon'), 'error');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCartPage();
+  document.addEventListener('langChanged', renderCartPage);
+});
+</script>
+</body>
+</html>

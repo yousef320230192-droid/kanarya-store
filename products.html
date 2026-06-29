@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title data-i18n="page.products.title">المنتجات — Kanarya Store</title>
+  <meta name="description" content="تصفح كل منتجات Kanarya Store — هدوم، إكسسوارات، شنط وأحذية بأفضل الأسعار.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div id="loading-screen">
+  <img src="images/logo.jpg" alt="Kanarya" class="loading-logo">
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+<div id="toast-wrap" class="toast-wrap"></div>
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-drawer" class="cart-drawer">
+  <div class="cart-header">
+    <h3 data-i18n="cart.title">🛒 عربة التسوق</h3>
+    <button id="cart-close" class="cart-close">✕</button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-i18n="cart.total">الإجمالي</span>
+      <span class="cart-total-price" id="drawer-total" data-price="0">0</span>
+    </div>
+    <a href="cart.html" class="cart-checkout-btn" data-i18n="cart.checkout">إتمام الشراء ←</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="images/logo.jpg" alt="Kanarya Store"></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="products.html" class="active" data-i18n="nav.products">المنتجات</a></li>
+      <li><a href="products.html?cat=women" data-i18n="nav.women">ستات</a></li>
+      <li><a href="products.html?cat=men" data-i18n="nav.men">رجالي</a></li>
+      <li><a href="products.html?cat=kids" data-i18n="nav.kids">أطفال</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-btn" id="lang-btn" data-i18n="nav.lang">EN</button>
+      <button class="btn-icon" id="cart-btn" title="Cart">🛒<span class="cart-badge" style="display:none">0</span></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" data-i18n="nav.home">🏠 الرئيسية</a>
+  <a href="products.html" data-i18n="nav.products">🛍️ كل المنتجات</a>
+  <a href="products.html?cat=women" data-i18n="nav.women">👗 ستات</a>
+  <a href="products.html?cat=men" data-i18n="nav.men">👔 رجالي</a>
+  <a href="products.html?cat=kids" data-i18n="nav.kids">🧒 أطفال</a>
+  <a href="products.html?cat=accessories" data-i18n="nav.accessories">⌚ إكسسوارات</a>
+  <a href="products.html?cat=bags" data-i18n="nav.bags">👜 شنط</a>
+  <a href="products.html?cat=shoes" data-i18n="nav.shoes">👟 أحذية</a>
+</div>
+
+<div class="page-hero">
+  <h1 data-i18n="page.products.title">🛍️ كل المنتجات</h1>
+  <div class="breadcrumb">
+    <a href="index.html" data-i18n="breadcrumb.home">الرئيسية</a> ← <span data-i18n="breadcrumb.products">المنتجات</span>
+  </div>
+</div>
+
+<div class="products-page-layout">
+
+  <!-- Filter Sidebar -->
+  <aside class="filter-sidebar">
+    <div class="filter-title">
+      <span data-i18n="filter.title">فلتر</span>
+      <span class="filter-clear" id="clear-filters" data-i18n="filter.clear">مسح الكل</span>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group-title" data-i18n="filter.category">الفئة</div>
+      <div class="filter-options" id="cat-filters">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group-title" data-i18n="filter.price">السعر (ج.م)</div>
+      <div class="price-range-row">
+        <span>0</span>
+        <span id="price-max-label">2000</span>
+      </div>
+      <input type="range" id="price-range" min="0" max="2000" value="2000" step="10">
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group-title" data-i18n="filter.size">المقاس</div>
+      <div class="filter-options" id="size-filters">
+        <span class="filter-chip" data-size="XS">XS</span>
+        <span class="filter-chip" data-size="S">S</span>
+        <span class="filter-chip" data-size="M">M</span>
+        <span class="filter-chip" data-size="L">L</span>
+        <span class="filter-chip" data-size="XL">XL</span>
+        <span class="filter-chip" data-size="XXL">XXL</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Products Main -->
+  <main class="products-main">
+    <div class="products-toolbar">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" data-i18n-ph="search.placeholder" placeholder="ابحث عن منتج...">
+      </div>
+      <span class="products-count" id="products-count"></span>
+      <select class="sort-select" id="sort-select">
+        <option value="default" data-i18n="sort.default">الترتيب الافتراضي</option>
+        <option value="price-asc" data-i18n="sort.price.asc">السعر: من الأقل</option>
+        <option value="price-desc" data-i18n="sort.price.desc">السعر: من الأعلى</option>
+        <option value="rating" data-i18n="sort.rating">الأعلى تقييماً</option>
+        <option value="name" data-i18n="sort.name">الاسم</option>
+      </select>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Filled by JS -->
+    </div>
+
+    <div id="no-results" style="display:none; text-align:center; padding:60px; color:var(--gray-400)">
+      <div style="font-size:3rem; margin-bottom:12px">😕</div>
+      <p data-i18n="no.results">مفيش نتايج. جرب فلتر تاني</p>
+    </div>
+  </main>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Kanarya Store">
+      <p data-i18n="footer.desc">Kanarya Store — وجهتك الأولى للموضة العصرية.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🎵</a>
+        <a href="#" class="social-btn">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.shop">تسوق</h4>
+      <ul>
+        <li><a href="products.html?cat=women" data-i18n="nav.women">هدوم ستات</a></li>
+        <li><a href="products.html?cat=men" data-i18n="nav.men">هدوم رجالي</a></li>
+        <li><a href="products.html?cat=kids" data-i18n="nav.kids">أطفال</a></li>
+        <li><a href="products.html?cat=accessories" data-i18n="nav.accessories">إكسسوارات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.help">مساعدة</h4>
+      <ul>
+        <li><a href="#" data-i18n="footer.returns">الإرجاع</a></li>
+        <li><a href="#" data-i18n="footer.shipping">الشحن</a></li>
+        <li><a href="#" data-i18n="footer.contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.contact">تواصل</h4>
+      <ul>
+        <li><a href="#">📧 info@kanarya.com</a></li>
+        <li><a href="#">📞 01000000000</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copy">© 2025 Kanarya Store</span>
+    <span data-i18n="footer.made">Made with 🐦 & ❤️</span>
+  </div>
+</footer>
+
+<script src="js/data.js?v=20260628-2"></script>
+<script src="js/i18n.js?v=20260628-2"></script>
+<script src="js/main.js?v=20260628-2"></script>
+<script>
+// ── State ─────────────────────────────────────
+let activeCategory = 'all';
+let activeSize = '';
+let maxPrice = 2000;
+let searchQuery = '';
+let sortOrder = 'default';
+
+// ── Read URL params ────────────────────────────
+const params = new URLSearchParams(location.search);
+if (params.get('cat')) activeCategory = params.get('cat');
+
+// ── Get filtered & sorted products ────────────
+function getFiltered() {
+  let list = [...PRODUCTS];
+  if (activeCategory !== 'all') list = list.filter(p => p.category === activeCategory);
+  if (activeSize) list = list.filter(p => p.sizes.includes(activeSize));
+  list = list.filter(p => p.price <= maxPrice);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p => p.name.includes(q) || p.nameEn.toLowerCase().includes(q));
+  }
+  switch (sortOrder) {
+    case 'price-asc':  list.sort((a,b) => a.price - b.price); break;
+    case 'price-desc': list.sort((a,b) => b.price - a.price); break;
+    case 'rating':     list.sort((a,b) => b.rating - a.rating); break;
+    case 'name':       list.sort((a,b) => a.name.localeCompare(b.name, 'ar')); break;
+  }
+  return list;
+}
+
+// ── Build Card ─────────────────────────────────
+function buildCard(p) {
+  const lang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
+  const name = lang === 'en' ? p.nameEn : p.name;
+  const discount = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : null;
+  const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+  const catObj = CATEGORIES.find(c => c.id === p.category);
+  return `
+    <div class="product-card reveal">
+      <div class="product-img-wrap">
+        <img src="${p.images[0]}" alt="${name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x500/E0F7FA/00C4D4?text=Kanarya'">
+        ${discount ? `<div class="product-badge badge-sale">-${discount}%</div>` : ''}
+        <div class="product-actions">
+          <a href="product-detail.html?id=${p.id}" class="action-btn">👁️</a>
+          <button class="action-btn" onclick="toggleWish(this)">🤍</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${catObj ? (lang==='en' ? catObj.nameEn : catObj.nameAr) : ''}</div>
+        <div class="product-name">${name}</div>
+        <div class="product-rating">
+          <span class="stars">${stars}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">${formatPrice(p.price)}</span>
+            ${p.oldPrice ? `<span class="product-old-price">${formatPrice(p.oldPrice)}</span>` : ''}
+          </div>
+          <button class="add-cart-btn" onclick="handleAdd(this,${p.id})">+</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function handleAdd(btn, id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  Cart.add(p, p.sizes[0] || '');
+  btn.classList.add('added');
+  btn.textContent = '✓';
+  setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 2000);
+}
+
+function toggleWish(btn) {
+  const active = btn.textContent === '❤️';
+  btn.textContent = active ? '🤍' : '❤️';
+  showToast(active ? t('toast.favorite.removed') : t('toast.favorite.added'));
+}
+
+// ── Render products ────────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  const noRes = document.getElementById('no-results');
+  const countEl = document.getElementById('products-count');
+  const list = getFiltered();
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    noRes.style.display = 'block';
+    countEl.innerHTML = '';
+  } else {
+    noRes.style.display = 'none';
+    grid.innerHTML = list.map(buildCard).join('');
+    const word = list.length === 1 ? (document.body.classList.contains('lang-en') ? 'product' : 'منتج') : (document.body.classList.contains('lang-en') ? 'products' : 'منتجات');
+    countEl.innerHTML = `${document.body.classList.contains('lang-en') ? 'Showing' : 'عرض'} <strong>${list.length}</strong> ${word}`;
+    initScrollReveal();
+  }
+}
+
+// ── Render cat filters ─────────────────────────
+function renderCatFilters() {
+  const wrap = document.getElementById('cat-filters');
+  if (!wrap) return;
+  const lang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
+  wrap.innerHTML = CATEGORIES.map(c => `
+    <span class="filter-chip ${activeCategory===c.id?'active':''}"
+          data-cat="${c.id}">
+      ${c.icon} ${lang==='en'?c.nameEn:c.nameAr}
+    </span>`).join('');
+  wrap.querySelectorAll('[data-cat]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeCategory = chip.dataset.cat;
+      wrap.querySelectorAll('[data-cat]').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderProducts();
+    });
+  });
+}
+
+// ── Init ───────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderCatFilters();
+  renderProducts();
+
+  // Price range
+  document.getElementById('price-range').addEventListener('input', function() {
+    maxPrice = +this.value;
+    document.getElementById('price-max-label').textContent = this.value;
+    const pct = (this.value / this.max) * 100;
+    this.style.background = `linear-gradient(to right, var(--cyan) 0%, var(--cyan) ${pct}%, var(--gray-200) ${pct}%)`;
+    renderProducts();
+  });
+
+  // Size filters
+  document.getElementById('size-filters').addEventListener('click', e => {
+    const chip = e.target.closest('[data-size]');
+    if (!chip) return;
+    const same = activeSize === chip.dataset.size;
+    document.querySelectorAll('[data-size]').forEach(c => c.classList.remove('active'));
+    activeSize = same ? '' : chip.dataset.size;
+    if (!same) chip.classList.add('active');
+    renderProducts();
+  });
+
+  // Search
+  document.getElementById('search-input').addEventListener('input', function() {
+    searchQuery = this.value.trim();
+    renderProducts();
+  });
+
+  // Sort
+  document.getElementById('sort-select').addEventListener('change', function() {
+    sortOrder = this.value;
+    renderProducts();
+  });
+
+  // Clear all
+  document.getElementById('clear-filters').addEventListener('click', () => {
+    activeCategory = 'all';
+    activeSize = '';
+    maxPrice = 2000;
+    searchQuery = '';
+    sortOrder = 'default';
+    document.getElementById('price-range').value = 2000;
+    document.getElementById('price-max-label').textContent = 2000;
+    document.getElementById('search-input').value = '';
+    document.getElementById('sort-select').value = 'default';
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    renderCatFilters();
+    renderProducts();
+  });
+
+  // Lang
+  document.getElementById('lang-btn')?.addEventListener('click', () => {
+    setTimeout(() => { renderCatFilters(); renderProducts(); }, 50);
+  });
+});
+</script>
+</body>
+</html>

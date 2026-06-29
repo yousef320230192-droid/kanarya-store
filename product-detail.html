@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title data-i18n="page.detail.title">تفاصيل المنتج — Kanarya Store</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div id="loading-screen">
+  <img src="images/logo.jpg" alt="Kanarya" class="loading-logo">
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+<div id="toast-wrap" class="toast-wrap"></div>
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-drawer" class="cart-drawer">
+  <div class="cart-header">
+    <h3 data-i18n="cart.title">🛒 عربة التسوق</h3>
+    <button id="cart-close" class="cart-close">✕</button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-i18n="cart.total">الإجمالي</span>
+      <span class="cart-total-price" id="drawer-total" data-price="0">0</span>
+    </div>
+    <a href="cart.html" class="cart-checkout-btn" data-i18n="cart.checkout">إتمام الشراء ←</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="images/logo.jpg" alt="Kanarya Store"></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+      <li><a href="products.html" class="active" data-i18n="nav.products">المنتجات</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-btn" id="lang-btn" data-i18n="nav.lang">EN</button>
+      <button class="btn-icon" id="cart-btn">🛒<span class="cart-badge" style="display:none">0</span></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" data-i18n="nav.home">🏠 الرئيسية</a>
+  <a href="products.html" data-i18n="nav.products">🛍️ المنتجات</a>
+</div>
+
+<div class="page-hero" style="padding:100px 24px 40px">
+  <div class="breadcrumb">
+    <a href="index.html" data-i18n="breadcrumb.home">الرئيسية</a> ←
+    <a href="products.html" data-i18n="breadcrumb.products">المنتجات</a> ←
+    <span id="breadcrumb-name" data-i18n="breadcrumb.detail">تفاصيل المنتج</span>
+  </div>
+</div>
+
+<div class="product-detail-layout" id="product-detail-layout">
+  <!-- Filled by JS -->
+  <div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--gray-400)">
+    جاري التحميل...
+  </div>
+</div>
+
+<!-- Related products -->
+<section class="section" style="background:var(--off-white); margin-top:0">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="detail.related.badge">قد يعجبك أيضاً</div>
+      <h2 class="section-title"><span data-i18n="detail.related.title">منتجات</span> <span class="highlight" data-i18n="detail.related.hl">مشابهة</span></h2>
+    </div>
+    <div class="products-grid" id="related-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Kanarya Store">
+      <p data-i18n="footer.desc">Kanarya Store — وجهتك الأولى للموضة العصرية.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.shop">تسوق</h4>
+      <ul>
+        <li><a href="products.html?cat=women" data-i18n="nav.women">ستات</a></li>
+        <li><a href="products.html?cat=men" data-i18n="nav.men">رجالي</a></li>
+        <li><a href="products.html?cat=kids" data-i18n="nav.kids">أطفال</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h4 data-i18n="footer.help">مساعدة</h4><ul><li><a href="#" data-i18n="footer.returns">الإرجاع</a></li></ul></div>
+    <div class="footer-col"><h4 data-i18n="footer.contact">تواصل</h4><ul><li><a href="#">📞 01000000000</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span data-i18n="footer.copy">© 2025 Kanarya Store</span></div>
+</footer>
+
+<script src="js/data.js?v=20260628-2"></script>
+<script src="js/i18n.js?v=20260628-2"></script>
+<script src="js/main.js?v=20260628-2"></script>
+<script>
+let selectedSize = '';
+let selectedColor = '';
+let qty = 1;
+let currentProduct = null;
+
+function renderProduct(p) {
+  currentProduct = p;
+  const lang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
+  const name = lang === 'en' ? p.nameEn : p.name;
+  const desc = lang === 'en' ? p.descriptionEn : p.description;
+  const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : null;
+  const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+
+  document.title = name + ' — Kanarya Store';
+  document.getElementById('breadcrumb-name').textContent = name;
+  selectedSize = p.sizes[0] || '';
+  selectedColor = p.colors[0] || '';
+
+  const layout = document.getElementById('product-detail-layout');
+  layout.innerHTML = `
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="gallery-main">
+        <img src="${p.images[0]}" alt="${name}" id="main-img"
+             onerror="this.src='https://via.placeholder.com/400x530/E0F7FA/00C4D4?text=Kanarya'">
+      </div>
+      <div class="gallery-thumbs">
+        ${p.images.map((img, i) => `
+          <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="switchImg(this,'${img}')">
+            <img src="${img}" alt="${name}" onerror="this.src='https://via.placeholder.com/80x80/E0F7FA/00C4D4?text=K'">
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-detail-info">
+      <div class="detail-cat">${CATEGORIES.find(c=>c.id===p.category)?.[lang==='en'?'nameEn':'nameAr']||''}</div>
+      <h1 class="detail-name">${name}</h1>
+      <div class="detail-rating">
+        <span class="stars" style="font-size:1rem">${stars}</span>
+        <span style="font-size:0.85rem; color:var(--gray-400)">(${p.reviews} ${t('detail.reviews')})</span>
+      </div>
+
+      <div class="detail-price-wrap">
+        ${p.oldPrice ? `<span class="detail-old-price">${formatPrice(p.oldPrice)}</span>` : ''}
+        <span class="detail-price">${formatPrice(p.price)}</span>
+        ${discount ? `<span class="detail-discount">-${discount}% ${t('detail.off')}</span>` : ''}
+      </div>
+
+      <p class="detail-desc">${desc}</p>
+
+      <!-- Sizes -->
+      <div class="detail-option-label">${t('detail.size.label')} <strong id="selected-size">${selectedSize}</strong></div>
+      <div class="size-options" id="size-options">
+        ${p.sizes.map(s => `
+          <span class="size-chip ${s===selectedSize?'active':''}" onclick="pickSize(this,'${s}')">${s}</span>
+        `).join('')}
+      </div>
+
+      <!-- Colors -->
+      <div class="detail-option-label">${t('detail.color.label')} <strong id="selected-color">${selectedColor}</strong></div>
+      <div class="color-options" id="color-options">
+        ${p.colorHex.map((hex, i) => `
+          <div class="color-dot ${i===0?'active':''}"
+               style="background:${hex}; border-color:${i===0?'var(--cyan-dark)':'transparent'}"
+               onclick="pickColor(this,'${p.colors[i]}','${hex}')"
+               title="${p.colors[i]}"></div>
+        `).join('')}
+      </div>
+
+      <!-- Qty -->
+      <div class="detail-option-label">${t('detail.qty.label')}</div>
+      <div class="qty-selector">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qty-num">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+
+      <!-- Buttons -->
+      <div class="detail-btns">
+        <button class="btn btn-primary" onclick="addToCart()" style="flex:1">
+          ${t('detail.add.cart')}
+        </button>
+        <button class="btn btn-pink" onclick="buyNow()" style="flex:1">
+          ${t('detail.buy.now')}
+        </button>
+        <button class="btn btn-ghost" onclick="toggleWish(this)" id="wish-btn">🤍</button>
+      </div>
+
+      <!-- Features -->
+      <div style="margin-top:28px; display:flex; flex-direction:column; gap:10px">
+        <div style="display:flex; gap:10px; align-items:center; font-size:0.88rem; color:var(--gray-600)">
+          <span>🚚</span> ${t('detail.free.ship')}
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; font-size:0.88rem; color:var(--gray-600)">
+          <span>↩️</span> ${t('detail.free.return')}
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; font-size:0.88rem; color:var(--gray-600)">
+          <span>🔒</span> ${t('detail.safe.pay')}
+        </div>
+      </div>
+    </div>`;
+
+  // Render related
+  renderRelated(p);
+}
+
+function switchImg(thumb, src) {
+  document.getElementById('main-img').src = src;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function pickSize(el, size) {
+  selectedSize = size;
+  document.getElementById('selected-size').textContent = size;
+  document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function pickColor(el, name, hex) {
+  selectedColor = name;
+  document.getElementById('selected-color').textContent = name;
+  document.querySelectorAll('.color-dot').forEach(d => { d.style.borderColor = 'transparent'; d.classList.remove('active'); });
+  el.classList.add('active');
+  el.style.borderColor = 'var(--cyan-dark)';
+
+  if (currentProduct && currentProduct.images && currentProduct.images.length > 1) {
+    const index = currentProduct.colors.findIndex(c => c === name);
+    const imageToShow = index >= 0 && currentProduct.images[index]
+      ? currentProduct.images[index]
+      : currentProduct.images[0];
+    const mainImg = document.getElementById('main-img');
+    if (mainImg) mainImg.src = imageToShow;
+    document.querySelectorAll('.gallery-thumb').forEach((thumb, i) => {
+      const img = thumb.querySelector('img');
+      if (img) img.src = currentProduct.images[i] || currentProduct.images[0];
+    });
+  }
+}
+
+function changeQty(delta) {
+  qty = Math.max(1, qty + delta);
+  document.getElementById('qty-num').textContent = qty;
+}
+
+function addToCart() {
+  if (!currentProduct) return;
+  Cart.add(currentProduct, selectedSize, qty);
+}
+
+function buyNow() {
+  if (!currentProduct) return;
+  Cart.add(currentProduct, selectedSize, qty);
+  setTimeout(() => location.href = 'checkout.html', 400);
+}
+
+function toggleWish(btn) {
+  const active = btn.textContent === '❤️';
+  btn.textContent = active ? '🤍' : '❤️';
+  showToast(active ? t('toast.favorite.removed') : t('toast.favorite.added'));
+}
+
+function renderRelated(p) {
+  const grid = document.getElementById('related-grid');
+  const related = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+  const lang = document.body.classList.contains('lang-en') ? 'en' : 'ar';
+  grid.innerHTML = related.map(r => {
+    const nm = lang === 'en' ? r.nameEn : r.name;
+    const stars = '★'.repeat(Math.round(r.rating)) + '☆'.repeat(5 - Math.round(r.rating));
+    return `
+      <div class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="${r.images[0]}" alt="${nm}" loading="lazy"
+               onerror="this.src='https://via.placeholder.com/400x500/E0F7FA/00C4D4?text=Kanarya'">
+          <div class="product-actions">
+            <a href="product-detail.html?id=${r.id}" class="action-btn">👁️</a>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${nm}</div>
+          <div class="product-rating"><span class="stars">${stars}</span><span class="rating-count">(${r.reviews})</span></div>
+          <div class="product-price-row">
+            <span class="product-price">${formatPrice(r.price)}</span>
+            <button class="add-cart-btn" onclick="Cart.add(PRODUCTS.find(x=>x.id===${r.id}), '')">+</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  initScrollReveal();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const id = parseInt(new URLSearchParams(location.search).get('id'));
+  const product = PRODUCTS.find(p => p.id === id);
+  if (product) {
+    renderProduct(product);
+  } else {
+    document.getElementById('product-detail-layout').innerHTML =
+      `<div style="grid-column:1/-1; text-align:center; padding:60px">
+        <div style="font-size:3rem">😕</div>
+        <p style="margin:12px 0; color:var(--gray-400)" data-i18n="product.not.found">المنتج مش موجود</p>
+        <a href="products.html" class="btn btn-primary" style="margin-top:16px; display:inline-flex" data-i18n="product.back">العودة للمنتجات</a>
+       </div>`;
+  }
+
+  document.getElementById('lang-btn')?.addEventListener('click', () => {
+    setTimeout(() => { if (currentProduct) renderProduct(currentProduct); }, 50);
+  });
+});
+</script>
+</body>
+</html>
